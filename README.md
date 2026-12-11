@@ -117,6 +117,9 @@ silent-mode, airflow, and clock-sync caveats; capabilities depend on the device 
 
 # Changelog
 
+## Version 1.2.38
+* Accept non-ISO and uninitialized `1..7` weekdays in BGCP `rtc_date` (`0x0070`) responses while keeping byte-width, year (`0..99`), and calendar-date validation ([gody01/ecovent_v2#141](https://github.com/gody01/ecovent_v2/issues/141), [gody01/ecovent_v2#142](https://github.com/gody01/ecovent_v2/issues/142)), so reported Sunday/reset RTC values no longer raise "Rejected device values" Repairs or block automatic clock synchronization.
+
 ## Version 1.2.37
 * Recognize the VENTS Breezy Eco 160 reporting `0x1100` on firmware `0.7 2023-10-02`: its ten known optional sensor/screen rejections no longer open a hardware/profile mismatch Repair ([gody01/ecovent_v2#139](https://github.com/gody01/ecovent_v2/issues/139)). Preserve working recovery efficiency and report any additional rejected rows.
 

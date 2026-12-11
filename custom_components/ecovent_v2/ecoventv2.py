@@ -3,7 +3,7 @@
 import logging
 from threading import RLock
 
-__version__ = "loc_1.2.37"
+__version__ = "loc_1.2.38"
 
 _LOGGER = logging.getLogger(__name__)
 

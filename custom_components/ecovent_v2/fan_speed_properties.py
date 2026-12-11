@@ -404,17 +404,17 @@ class FanSpeedPropertiesMixin:
         val = self._decode_exact_bytes(input, 4, "rtc_date")
         if val[1] not in range(1, 8):
             raise ValueError(f"Invalid RTC weekday: {val[1]}")
+        if val[3] > 99:
+            raise ValueError(f"Invalid RTC year: {val[3]}")
         try:
             calendar_date = date(2000 + val[3], val[2], val[0])
         except ValueError as err:
             raise ValueError(
                 f"Invalid RTC date: 20{val[3]:02d}-{val[2]:02d}-{val[0]:02d}"
             ) from err
-        if calendar_date.isoweekday() != val[1]:
-            raise ValueError(
-                "Invalid RTC weekday for date: "
-                f"{val[1]} != {calendar_date.isoweekday()}"
-            )
+        # BGCP 0x0070 documents weekday 1..7 without defining Monday=1 vs Sunday=1;
+        # field devices report Sunday=1 (#141) and reset 2000-01-01 weekday 1 (#142).
+        # Clock comparison ignores _rtc_weekday, matching A21 Modbus (#122).
         self._rtc_weekday = val[1]
         self._rtc_date = calendar_date.isoformat()
 
